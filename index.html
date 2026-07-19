@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PORTFOLIO // DESIGN + DEV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #fafafa;
+  --bg-card: #ffffff;
+  --text: #1a1a1a;
+  --text-secondary: #6b7280;
+  --text-muted: #9ca3af;
+  --border: #e5e7eb;
+  --accent: #111827;
+  --accent-hover: #374151;
+  --tag-bg: #f3f4f6;
+  --tag-text: #4b5563;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-sans); background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+/* NAV */
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(250,250,250,0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+.nav-inner { max-width: 960px; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; height: 56px; }
+.nav-logo { font-weight: 600; font-size: 15px; letter-spacing: -0.3px; }
+.nav-logo span { color: var(--text-muted); font-weight: 400; }
+.nav-links { display: flex; gap: 28px; }
+.nav-links a { font-size: 13px; font-weight: 500; color: var(--text-secondary); transition: color 0.2s; }
+.nav-links a:hover { color: var(--text); }
+.nav-hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
+.nav-hamburger span { display: block; width: 20px; height: 1.5px; background: var(--text); }
+
+/* HERO */
+.hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 120px 32px 80px; max-width: 960px; margin: 0 auto; }
+.hero-tag { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); letter-spacing: 1px; margin-bottom: 20px; }
+.hero-title { font-size: clamp(40px, 7vw, 72px); font-weight: 700; line-height: 1.05; letter-spacing: -2px; margin-bottom: 20px; }
+.hero-subtitle { font-size: clamp(16px, 2.5vw, 20px); color: var(--text-secondary); font-weight: 400; margin-bottom: 40px; max-width: 520px; line-height: 1.6; }
+.hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn { font-family: var(--font-sans); font-size: 13px; font-weight: 500; padding: 12px 24px; border: none; cursor: pointer; transition: all 0.2s; }
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-secondary { background: var(--tag-bg); color: var(--text-secondary); }
+.btn-secondary:hover { background: var(--border); }
+
+/* SECTION */
+section { max-width: 960px; margin: 0 auto; padding: 80px 32px; }
+.section-label { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); letter-spacing: 1px; margin-bottom: 8px; text-transform: uppercase; }
+.section-title { font-size: clamp(24px, 4vw, 36px); font-weight: 700; letter-spacing: -1px; margin-bottom: 48px; }
+.divider { max-width: 960px; margin: 0 auto; height: 1px; background: var(--border); }
+
+/* ABOUT */
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+.about-terminal { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.terminal-bar { display: flex; align-items: center; gap: 6px; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+.terminal-dot { width: 10px; height: 10px; border-radius: 50%; }
+.terminal-dot:nth-child(1) { background: #ef4444; }
+.terminal-dot:nth-child(2) { background: #eab308; }
+.terminal-dot:nth-child(3) { background: #22c55e; }
+.terminal-body { padding: 20px; font-family: var(--font-mono); font-size: 13px; line-height: 1.9; }
+.terminal-line { margin-bottom: 2px; }
+.t-prompt { color: var(--text-muted); }
+.t-cmd { color: #2563eb; }
+.t-key { color: var(--text-muted); }
+.t-val { color: var(--text); font-weight: 500; }
+.t-green { color: #22c55e; }
+.about-info h3 { font-size: 13px; font-weight: 600; margin-bottom: 12px; margin-top: 28px; }
+.about-info h3:first-child { margin-top: 0; }
+.about-info p { color: var(--text-secondary); font-size: 14px; line-height: 1.7; }
+
+/* SKILLS */
+.skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.skill-category { background: var(--bg-card); padding: 32px; }
+.skill-category h3 { font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 20px; }
+.skill-list { display: flex; flex-direction: column; gap: 10px; }
+.skill-list li { font-size: 14px; color: var(--text-secondary); }
+.skill-list li::before { content: ''; display: inline-block; width: 4px; height: 4px; background: var(--text-muted); border-radius: 50%; margin-right: 10px; vertical-align: middle; }
+
+/* WORKS */
+.works-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.work-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; transition: box-shadow 0.3s, border-color 0.3s; display: block; }
+.work-card:hover { border-color: var(--text-muted); box-shadow: 0 4px 24px rgba(0,0,0,0.06); }
+.work-thumb { height: 200px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); }
+.work-thumb.style-1 { background: #f0fdf4; }
+.work-thumb.style-2 { background: #fdf2f8; }
+.work-thumb.style-3 { background: #fefce8; }
+.work-thumb.style-4 { background: #eff6ff; }
+.work-thumb.style-5 { background: #faf5ff; }
+.work-thumb.style-6 { background: #f0f9ff; }
+.work-info { padding: 24px; }
+.work-info h3 { font-size: 15px; font-weight: 600; margin-bottom: 8px; letter-spacing: -0.2px; }
+.work-info p { font-size: 13px; color: var(--text-secondary); margin-bottom: 16px; line-height: 1.6; }
+.work-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.work-tag { font-family: var(--font-mono); font-size: 11px; padding: 4px 10px; background: var(--tag-bg); color: var(--tag-text); border-radius: 4px; }
+
+/* ===== GAMES SECTION ===== */
+.games-tabs { display: flex; gap: 8px; margin-bottom: 32px; flex-wrap: wrap; }
+.games-tab {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 10px 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  color: var(--text-secondary);
+  transition: all 0.2s;
+}
+.games-tab:hover { border-color: var(--text-muted); color: var(--text); }
+.games-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+.game-panel { display: none; }
+.game-panel.active { display: block; }
+
+.game-wrapper {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.game-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.game-header h3 { font-size: 14px; font-weight: 600; }
+
+.game-score {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.game-score span { font-weight: 500; color: var(--text); }
+
+.game-canvas-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  min-height: 360px;
+}
+
+.game-canvas-wrap canvas {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  display: block;
+  max-width: 100%;
+  touch-action: none;
+}
+
+.game-controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px 24px;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.game-btn {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 8px 16px;
+  background: var(--tag-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+  color: var(--text-secondary);
+  transition: all 0.2s;
+}
+.game-btn:hover { border-color: var(--text-muted); color: var(--text); }
+.game-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+.game-btn.primary:hover { background: var(--accent-hover); }
+
+.game-instructions {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 0 24px 16px;
+  line-height: 1.7;
+}
+
+/* Contact */
+.contact-content { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+.contact-info p { color: var(--text-secondary); font-size: 14px; margin-bottom: 28px; line-height: 1.7; }
+.contact-links { display: flex; flex-direction: column; gap: 12px; }
+.contact-link { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--text-secondary); padding: 14px 16px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg-card); transition: border-color 0.2s; }
+.contact-link:hover { border-color: var(--text-muted); }
+.contact-link .link-label { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); min-width: 56px; text-transform: uppercase; letter-spacing: 0.5px; }
+.contact-form { display: flex; flex-direction: column; gap: 14px; }
+.form-group { display: flex; flex-direction: column; gap: 5px; }
+.form-group label { font-size: 12px; font-weight: 500; color: var(--text-secondary); }
+.form-group input, .form-group textarea { font-family: var(--font-sans); font-size: 14px; padding: 12px 14px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; color: var(--text); outline: none; transition: border-color 0.2s; }
+.form-group input:focus, .form-group textarea:focus { border-color: var(--accent); }
+.form-group textarea { resize: vertical; min-height: 110px; }
+.form-submit { font-family: var(--font-sans); font-size: 13px; font-weight: 500; padding: 12px 24px; background: var(--accent); color: #fff; border: none; border-radius: 6px; cursor: pointer; transition: background 0.2s; align-self: flex-start; }
+.form-submit:hover { background: var(--accent-hover); }
+
+/* FOOTER */
+footer { border-top: 1px solid var(--border); padding: 32px; text-align: center; }
+.footer-text { font-size: 12px; color: var(--text-muted); }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 56px; left: 0; right: 0; background: var(--bg); padding: 20px 32px; gap: 16px; border-bottom: 1px solid var(--border); }
+  .nav-hamburger { display: flex; }
+  .about-grid, .contact-content { grid-template-columns: 1fr; gap: 32px; }
+  .skills-grid, .works-grid { grid-template-columns: 1fr; }
+  section { padding: 60px 32px; }
+}
+
+
+/* ===== SMOOTH ANIMATIONS ===== */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+@keyframes typewriter {
+  from { width: 0; }
+  to { width: 100%; }
+}
+@keyframes blink-caret {
+  from, to { border-color: transparent; }
+  50% { border-color: var(--text-muted); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes rotateIn {
+  from { opacity: 0; transform: rotate(-10deg) scale(0.9); }
+  to { opacity: 1; transform: rotate(0) scale(1); }
+}
+
+/* Hero entrance */
+.hero { animation: fadeIn 0.8s ease-out; }
+.hero-tag { animation: fadeInUp 0.6s ease-out 0.2s both; }
+.hero-title { animation: fadeInUp 0.6s ease-out 0.4s both; }
+.hero-subtitle { animation: fadeInUp 0.6s ease-out 0.6s both; }
+.hero-cta { animation: fadeInUp 0.6s ease-out 0.8s both; }
+
+/* Nav entrance */
+nav { animation: fadeIn 0.5s ease-out; }
+
+/* Section labels + titles */
+.section-label { animation: slideInLeft 0.5s ease-out both; }
+.section-title { animation: slideInRight 0.5s ease-out both; }
+
+/* Card hover enhancements */
+.work-card {
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              box-shadow 0.4s ease,
+              border-color 0.3s ease;
+}
+.work-card:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+}
+.work-card:active {
+  transform: translateY(-2px) scale(0.995);
+}
+
+/* Skill category hover */
+.skill-category {
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.skill-category:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+  border-color: var(--text-muted);
+}
+
+/* Button ripple effect */
+.btn, .form-submit, .game-btn {
+  position: relative;
+  overflow: hidden;
+}
+.btn::after, .form-submit::after, .game-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--ripple-x, 50%) var(--ripple-y, 50%), rgba(255,255,255,0.3) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.btn:active::after, .form-submit:active::after, .game-btn:active::after {
+  opacity: 1;
+}
+
+/* Terminal typing cursor */
+.terminal-body .t-cmd::after {
+  content: '█';
+  animation: pulse 1s step-end infinite;
+  color: var(--text-muted);
+  margin-left: 2px;
+}
+
+/* Link hover underline slide */
+.nav-links a {
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1.5px;
+  background: var(--text);
+  transition: width 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* Contact link slide effect */
+.contact-link {
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.contact-link:hover {
+  transform: translateX(4px);
+}
+
+/* Form input focus animation */
+.form-group input, .form-group textarea {
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+}
+.form-group input:focus, .form-group textarea:focus {
+  box-shadow: 0 0 0 3px rgba(17,24,39,0.08);
+  transform: translateY(-1px);
+}
+
+/* Game tab switch */
+.games-tab {
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.games-tab:hover {
+  transform: translateY(-1px);
+}
+.games-tab.active {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(17,24,39,0.2);
+}
+
+/* Modal animation */
+#project-modal {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+#project-modal.show {
+  opacity: 1;
+}
+#modal-inner {
+  transform: translateY(20px) scale(0.97);
+  transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+#project-modal.show #modal-inner {
+  transform: translateY(0) scale(1);
+}
+
+/* Smooth divider reveal */
+.divider {
+  animation: fadeIn 0.6s ease-out 0.3s both;
+}
+
+/* Scroll reveal improvements */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* Staggered delays for grid items */
+.works-grid .reveal:nth-child(1) { transition-delay: 0s; }
+.works-grid .reveal:nth-child(2) { transition-delay: 0.08s; }
+.works-grid .reveal:nth-child(3) { transition-delay: 0.16s; }
+.works-grid .reveal:nth-child(4) { transition-delay: 0.24s; }
+.works-grid .reveal:nth-child(5) { transition-delay: 0.32s; }
+.works-grid .reveal:nth-child(6) { transition-delay: 0.4s; }
+
+.skills-grid .reveal:nth-child(1) { transition-delay: 0s; }
+.skills-grid .reveal:nth-child(2) { transition-delay: 0.12s; }
+.skills-grid .reveal:nth-child(3) { transition-delay: 0.24s; }
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">Portfolio<span>/dev</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#works">Works</a></li>
+      <li><a href="#games">Games</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav-hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag">design + front-end development</div>
+  <h1 class="hero-title">Crafting digital<br>experiences</h1>
+  <p class="hero-subtitle">Designer who codes and developer who designs. Building interfaces that are clean, intentional, and a joy to use.</p>
+  <div class="hero-cta">
+    <a href="#works" class="btn btn-primary">View Works</a>
+    <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">// 01</div>
+  <h2 class="section-title">About</h2>
+  <div class="about-grid">
+    <div class="about-terminal">
+      <div class="terminal-bar">
+        <span class="terminal-dot"></span><span class="terminal-dot"></span><span class="terminal-dot"></span>
+      </div>
+      <div class="terminal-body">
+        <div class="terminal-line"><span class="t-prompt">$ </span><span class="t-cmd">cat about.txt</span></div>
+        <div class="terminal-line"><span class="t-key">Name    </span><span class="t-val">Your Name</span></div>
+        <div class="terminal-line"><span class="t-key">Role    </span><span class="t-val">Designer + Developer</span></div>
+        <div class="terminal-line"><span class="t-key">Focus   </span><span class="t-val">UI/UX, Branding, Front-End</span></div>
+        <div class="terminal-line"><span class="t-key">Exp     </span><span class="t-val">5+ years</span></div>
+        <div class="terminal-line"><span class="t-key">Status  </span><span class="t-green">Available for hire</span></div>
+        <div class="terminal-line"><span class="t-prompt">$ </span><span class="t-cmd">_</span></div>
+      </div>
+    </div>
+    <div class="about-info">
+      <h3>Background</h3>
+      <p>Passionate about the intersection of design and code. I believe great products come from understanding both sides of the screen.</p>
+      <h3>Approach</h3>
+      <p>Simple, intentional, human. Every detail serves a purpose. No decoration for decoration's sake.</p>
+      <h3>What I Do</h3>
+      <p>Brand identity, UI/UX design, responsive front-end development, interactive prototypes, and design systems.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">// 02</div>
+  <h2 class="section-title">Skills</h2>
+  <div class="skills-grid">
+    <div class="skill-category reveal">
+      <h3>Design</h3>
+      <ul class="skill-list">
+        <li>UI/UX Design</li><li>Brand Identity</li><li>Logo Design</li>
+        <li>Illustration</li><li>Motion Graphics</li><li>Design Systems</li>
+      </ul>
+    </div>
+    <div class="skill-category reveal">
+      <h3>Development</h3>
+      <ul class="skill-list">
+        <li>HTML / CSS / JS</li><li>React / Next.js</li><li>Tailwind CSS</li>
+        <li>GSAP / Framer Motion</li><li>Three.js</li><li>Responsive Design</li>
+      </ul>
+    </div>
+    <div class="skill-category reveal">
+      <h3>Tools</h3>
+      <ul class="skill-list">
+        <li>Figma</li><li>Adobe Creative Suite</li><li>VS Code</li>
+        <li>Git / GitHub</li><li>Blender</li><li>After Effects</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WORKS -->
+<section id="works">
+  <div class="section-label">// 03</div>
+  <h2 class="section-title">Selected Works</h2>
+  <div class="works-grid">
+
+    <!-- 1: Luminaris — Fintech Landing -->
+    <div class="work-card reveal" data-project="1">
+      <div class="work-thumb" style="padding:0; overflow:hidden; background:#f8fafc;">
+        <div style="width:100%; height:100%; display:flex; flex-direction:column;">
+          <div style="padding:6px 10px; background:#f1f5f9; border-bottom:1px solid #e2e8f0; display:flex; align-items:center; gap:5px;">
+            <span style="width:7px;height:7px;border-radius:50%;background:#fca5a5;"></span>
+            <span style="width:7px;height:7px;border-radius:50%;background:#fcd34d;"></span>
+            <span style="width:7px;height:7px;border-radius:50%;background:#86efac;"></span>
+            <span style="margin-left:8px; font-size:8px; color:#94a3b8; font-family:var(--font-mono);">luminaris.io</span>
+          </div>
+          <div style="flex:1; padding:16px 20px; display:flex; flex-direction:column; justify-content:center; background:linear-gradient(135deg,#1e293b,#0f172a); color:#fff; position:relative;">
+            <div style="font-size:6px; color:#94a3b8; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px;">FINTECH · 2025</div>
+            <div style="font-size:14px; font-weight:700; letter-spacing:-0.5px; margin-bottom:4px;">Luminaris</div>
+            <div style="font-size:7px; color:#94a3b8; line-height:1.5; max-width:140px;">Modern payment infrastructure for global businesses</div>
+            <div style="display:flex; gap:6px; margin-top:10px;">
+              <div style="width:50px; height:16px; background:#3b82f6; border-radius:3px; font-size:6px; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:500;">Get Started</div>
+              <div style="width:50px; height:16px; border:1px solid #475569; border-radius:3px; font-size:6px; display:flex; align-items:center; justify-content:center; color:#94a3b8;">Learn More</div>
+            </div>
+            <div style="position:absolute; right:16px; top:30px; width:40px; height:40px; border-radius:50%; background:rgba(59,130,246,0.15);"></div>
+            <div style="position:absolute; right:28px; top:18px; width:24px; height:24px; border-radius:50%; background:rgba(168,85,247,0.12);"></div>
+          </div>
+        </div>
+      </div>
+      <div class="work-info">
+        <h3>Luminaris — Fintech Landing Page</h3>
+        <p>Landing page design and front-end build for a B2B payment platform. Dark theme, clean UI, conversion-focused layout.</p>
+        <div class="work-tags"><span class="work-tag">Landing Page</span><span class="work-tag">React</span><span class="work-tag">UI/UX</span></div>
+      </div>
+    </div>
+
+    <!-- 2: PulseFit — Mobile App -->
+    <div class="work-card reveal" data-project="2">
+      <div class="work-thumb" style="padding:0; overflow:hidden; background:#f8fafc;">
+        <div style="width:100%; height:100%; display:flex; justify-content:center; align-items:center; background:linear-gradient(180deg,#f0fdf4,#dcfce7); position:relative;">
+          <div style="width:100px; height:180px; background:#111; border-radius:14px; padding:4px; box-shadow:0 8px 24px rgba(0,0,0,0.15);">
+            <div style="width:100%; height:100%; background:#fff; border-radius:11px; overflow:hidden; padding:10px; display:flex; flex-direction:column;">
+              <div style="display:flex; justify-content:space-between; font-size:5px; color:#94a3b8; margin-bottom:8px;">
+                <span>9:41</span><span>●●●</span>
+              </div>
+              <div style="font-size:7px; color:#94a3b8; margin-bottom:2px;">Good morning</div>
+              <div style="font-size:10px; font-weight:700; margin-bottom:8px;">Alex</div>
+              <div style="display:flex; gap:4px; margin-bottom:8px;">
+                <div style="flex:1; background:#f0fdf4; border-radius:4px; padding:6px 4px; text-align:center;">
+                  <div style="font-size:9px; font-weight:700; color:#16a34a;">8,240</div>
+                  <div style="font-size:5px; color:#94a3b8;">steps</div>
+                </div>
+                <div style="flex:1; background:#eff6ff; border-radius:4px; padding:6px 4px; text-align:center;">
+                  <div style="font-size:9px; font-weight:700; color:#2563eb;">320</div>
+                  <div style="font-size:5px; color:#94a3b8;">cal</div>
+                </div>
+              </div>
+              <div style="display:flex; align-items:flex-end; gap:3px; height:36px; margin-bottom:8px;">
+                <div style="flex:1; background:#dcfce7; border-radius:2px; height:60%;"></div>
+                <div style="flex:1; background:#dcfce7; border-radius:2px; height:80%;"></div>
+                <div style="flex:1; background:#dcfce7; border-radius:2px; height:45%;"></div>
+                <div style="flex:1; background:#22c55e; border-radius:2px; height:95%;"></div>
+                <div style="flex:1; background:#dcfce7; border-radius:2px; height:55%;"></div>
+                <div style="flex:1; background:#dcfce7; border-radius:2px; height:70%;"></div>
+                <div style="flex:1; background:#dcfce7; border-radius:2px; height:40%;"></div>
+              </div>
+              <div style="margin-top:auto; display:flex; justify-content:space-around; padding-top:4px; border-top:1px solid #f1f5f9;">
+                <span style="font-size:7px; color:#22c55e;">●</span>
+                <span style="font-size:7px; color:#d1d5db;">○</span>
+                <span style="font-size:7px; color:#d1d5db;">○</span>
+                <span style="font-size:7px; color:#d1d5db;">○</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="work-info">
+        <h3>PulseFit — Fitness Mobile App</h3>
+        <p>Health & fitness tracking app for iOS. Activity rings, weekly stats, workout logging with clean data visualization.</p>
+        <div class="work-tags"><span class="work-tag">Mobile App</span><span class="work-tag">SwiftUI</span><span class="work-tag">UI/UX</span></div>
+      </div>
+    </div>
+
+    <!-- 3: Nebula — SaaS Dashboard -->
+    <div class="work-card reveal" data-project="3">
+      <div class="work-thumb" style="padding:0; overflow:hidden; background:#f8fafc;">
+        <div style="width:100%; height:100%; display:flex; background:#fff;">
+          <div style="width:25%; background:#111827; padding:10px; display:flex; flex-direction:column; gap:6px;">
+            <div style="font-size:7px; font-weight:700; color:#fff; margin-bottom:6px; letter-spacing:0.5px;">◆ NEBULA</div>
+            <div style="font-size:5px; padding:4px 6px; background:rgba(255,255,255,0.05); border-radius:3px; border-left:2px solid #3b82f6; color:#fff;">Dashboard</div>
+            <div style="font-size:5px; color:#6b7280; padding:4px 6px;">Analytics</div>
+            <div style="font-size:5px; color:#6b7280; padding:4px 6px;">Users</div>
+            <div style="font-size:5px; color:#6b7280; padding:4px 6px;">Settings</div>
+            <div style="margin-top:auto; font-size:5px; color:#4b5563;">v2.4.1</div>
+          </div>
+          <div style="flex:1; padding:12px; display:flex; flex-direction:column; gap:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div style="font-size:10px; font-weight:700;">Dashboard</div>
+              <div style="width:32px; height:14px; background:#3b82f6; border-radius:3px; font-size:5px; color:#fff; display:flex; align-items:center; justify-content:center;">Export</div>
+            </div>
+            <div style="display:flex; gap:4px;">
+              <div style="flex:1; background:#f8fafc; border:1px solid #e2e8f0; border-radius:4px; padding:6px;">
+                <div style="font-size:5px; color:#94a3b8;">Revenue</div>
+                <div style="font-size:10px; font-weight:700;">$48.2k</div>
+                <div style="font-size:5px; color:#22c55e;">↑ 12%</div>
+              </div>
+              <div style="flex:1; background:#f8fafc; border:1px solid #e2e8f0; border-radius:4px; padding:6px;">
+                <div style="font-size:5px; color:#94a3b8;">Users</div>
+                <div style="font-size:10px; font-weight:700;">2,847</div>
+                <div style="font-size:5px; color:#22c55e;">↑ 8%</div>
+              </div>
+              <div style="flex:1; background:#f8fafc; border:1px solid #e2e8f0; border-radius:4px; padding:6px;">
+                <div style="font-size:5px; color:#94a3b8;">Conv.</div>
+                <div style="font-size:10px; font-weight:700;">3.2%</div>
+                <div style="font-size:5px; color:#ef4444;">↓ 1%</div>
+              </div>
+            </div>
+            <div style="flex:1; background:#f8fafc; border:1px solid #e2e8f0; border-radius:4px; padding:8px;">
+              <div style="font-size:6px; color:#94a3b8; margin-bottom:6px;">Revenue — Last 7 days</div>
+              <svg viewBox="0 0 200 60" style="width:100%; height:calc(100% - 16px);">
+                <polyline points="0,45 30,38 60,42 90,28 120,20 150,25 180,12 200,18" fill="none" stroke="#3b82f6" stroke-width="1.5"/>
+                <linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/></linearGradient>
+                <polygon points="0,45 30,38 60,42 90,28 120,20 150,25 180,12 200,18 200,60 0,60" fill="url(#cg)" opacity="0.15"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="work-info">
+        <h3>Nebula — SaaS Analytics Dashboard</h3>
+        <p>Admin dashboard for a B2B analytics SaaS. Data-dense layout, dark sidebar, real-time charts with D3.js.</p>
+        <div class="work-tags"><span class="work-tag">Dashboard</span><span class="work-tag">React</span><span class="work-tag">D3.js</span></div>
+      </div>
+    </div>
+
+    <!-- 4: Botanica — E-Commerce -->
+    <div class="work-card reveal" data-project="4">
+      <div class="work-thumb" style="padding:0; overflow:hidden; background:#f8fafc;">
+        <div style="width:100%; height:100%; display:flex; flex-direction:column; background:#fff;">
+          <div style="padding:6px 14px; border-bottom:1px solid #f1f5f9; display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:8px; font-weight:700; color:#16a34a;">BOTANICA</span>
+            <div style="display:flex; gap:10px;">
+              <span style="font-size:5px; color:#94a3b8;">Shop</span>
+              <span style="font-size:5px; color:#94a3b8;">About</span>
+              <span style="font-size:5px; color:#16a34a;">Cart (3)</span>
+            </div>
+          </div>
+          <div style="flex:1; display:flex; padding:16px 20px; gap:16px; align-items:center;">
+            <div style="flex:1;">
+              <div style="font-size:6px; color:#22c55e; letter-spacing:2px; text-transform:uppercase; margin-bottom:4px;">New Collection</div>
+              <div style="font-size:14px; font-weight:700; line-height:1.2; margin-bottom:4px;">Indoor Plants for Modern Living</div>
+              <div style="font-size:6px; color:#94a3b8; margin-bottom:8px;">Curated collection of low-maintenance houseplants.</div>
+              <div style="display:inline-flex; background:#16a34a; color:#fff; padding:4px 10px; border-radius:3px; font-size:6px;">Shop Now →</div>
+            </div>
+            <div style="display:flex; gap:4px; flex:0.8;">
+              <div style="flex:1; background:#f0fdf4; border-radius:4px; padding:6px; text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+                <div style="font-size:18px; margin-bottom:3px;">🌿</div>
+                <div style="font-size:5px; font-weight:600;">Monstera</div>
+                <div style="font-size:5px; color:#16a34a;">$34</div>
+              </div>
+              <div style="flex:1; background:#fefce8; border-radius:4px; padding:6px; text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+                <div style="font-size:18px; margin-bottom:3px;">🌵</div>
+                <div style="font-size:5px; font-weight:600;">Cactus</div>
+                <div style="font-size:5px; color:#16a34a;">$18</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="work-info">
+        <h3>Botanica — E-Commerce Redesign</h3>
+        <p>Shopify store redesign for a plant shop. Clean typography, green palette, product-first layout. 40% conversion increase.</p>
+        <div class="work-tags"><span class="work-tag">E-Commerce</span><span class="work-tag">Shopify</span><span class="work-tag">Branding</span></div>
+      </div>
+    </div>
+
+    <!-- 5: Waveform — Music App -->
+    <div class="work-card reveal" data-project="5">
+      <div class="work-thumb" style="padding:0; overflow:hidden; background:#f8fafc;">
+        <div style="width:100%; height:100%; display:flex; flex-direction:column; background:#0f172a; position:relative; overflow:hidden;">
+          <div style="position:absolute; width:80px; height:80px; background:rgba(168,85,247,0.3); border-radius:50%; filter:blur(20px); top:10px; left:20px;"></div>
+          <div style="position:absolute; width:60px; height:60px; background:rgba(59,130,246,0.25); border-radius:50%; filter:blur(15px); top:40px; right:30px;"></div>
+          <div style="position:relative; z-index:1; padding:14px 16px; display:flex; flex-direction:column; height:100%;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:auto;">
+              <span style="font-size:7px; color:#a78bfa; font-weight:600;">♪ WAVEFORM</span>
+              <span style="font-size:5px; color:#64748b;">Settings</span>
+            </div>
+            <div style="text-align:center; margin-bottom:10px;">
+              <div style="width:70px; height:70px; background:linear-gradient(135deg,#7c3aed,#3b82f6); border-radius:8px; margin:0 auto 8px; display:flex; align-items:center; justify-content:center;">
+                <span style="font-size:20px;">♫</span>
+              </div>
+              <div style="font-size:9px; font-weight:600; color:#fff;">Neon Dreams</div>
+              <div style="font-size:6px; color:#64748b;">Synthwave Collective</div>
+            </div>
+            <div style="margin-bottom:8px;">
+              <div style="height:2px; background:#334155; border-radius:1px; margin-bottom:3px;">
+                <div style="height:100%; width:60%; background:linear-gradient(90deg,#7c3aed,#3b82f6); border-radius:1px;"></div>
+              </div>
+              <div style="display:flex; justify-content:space-between; font-size:5px; color:#64748b;"><span>1:42</span><span>2:58</span></div>
+            </div>
+            <div style="display:flex; justify-content:center; align-items:center; gap:12px; margin-bottom:8px;">
+              <span style="font-size:8px; color:#94a3b8;">⏮</span>
+              <div style="width:28px; height:28px; background:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center;">
+                <span style="font-size:8px; color:#0f172a;">▶</span>
+              </div>
+              <span style="font-size:8px; color:#94a3b8;">⏭</span>
+            </div>
+            <div style="display:flex; align-items:center; justify-content:center; gap:1px; height:16px;">
+              <div style="width:2px; background:#7c3aed; border-radius:1px; height:30%;"></div>
+              <div style="width:2px; background:#7c3aed; border-radius:1px; height:60%;"></div>
+              <div style="width:2px; background:#7c3aed; border-radius:1px; height:80%;"></div>
+              <div style="width:2px; background:#8b5cf6; border-radius:1px; height:100%;"></div>
+              <div style="width:2px; background:#8b5cf6; border-radius:1px; height:70%;"></div>
+              <div style="width:2px; background:#a78bfa; border-radius:1px; height:50%;"></div>
+              <div style="width:2px; background:#a78bfa; border-radius:1px; height:90%;"></div>
+              <div style="width:2px; background:#c4b5fd; border-radius:1px; height:40%;"></div>
+              <div style="width:2px; background:#c4b5fd; border-radius:1px; height:65%;"></div>
+              <div style="width:2px; background:#3b82f6; border-radius:1px; height:85%;"></div>
+              <div style="width:2px; background:#3b82f6; border-radius:1px; height:55%;"></div>
+              <div style="width:2px; background:#60a5fa; border-radius:1px; height:75%;"></div>
+              <div style="width:2px; background:#60a5fa; border-radius:1px; height:45%;"></div>
+              <div style="width:2px; background:#93c5fd; border-radius:1px; height:60%;"></div>
+              <div style="width:2px; background:#93c5fd; border-radius:1px; height:35%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="work-info">
+        <h3>Waveform — Music Streaming App</h3>
+        <p>Mobile music player with waveform visualization. Dark theme, glassmorphism effects, real-time audio feedback.</p>
+        <div class="work-tags"><span class="work-tag">Mobile</span><span class="work-tag">Flutter</span><span class="work-tag">Audio</span></div>
+      </div>
+    </div>
+
+    <!-- 6: Archistudio — Brand Identity -->
+    <div class="work-card reveal" data-project="6">
+      <div class="work-thumb" style="padding:0; overflow:hidden; background:#f8fafc;">
+        <div style="width:100%; height:100%; display:flex; background:#fff; padding:16px; gap:12px;">
+          <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;">
+            <div style="width:50px; height:50px; border:2px solid #111; transform:rotate(45deg); display:flex; align-items:center; justify-content:center;">
+              <div style="width:24px; height:24px; border:2px solid #111; transform:rotate(-45deg); display:flex; align-items:center; justify-content:center;">
+                <span style="font-size:7px; font-weight:700; transform:rotate(45deg);">A</span>
+              </div>
+            </div>
+            <div style="font-size:8px; font-weight:700; letter-spacing:3px; text-transform:uppercase;">ARCHI</div>
+            <div style="font-size:5px; color:#94a3b8; letter-spacing:2px;">STUDIO</div>
+          </div>
+          <div style="flex:1; display:flex; flex-direction:column; gap:4px; justify-content:center;">
+            <div style="font-size:5px; color:#94a3b8; letter-spacing:1px; text-transform:uppercase; margin-bottom:2px;">Color System</div>
+            <div style="display:flex; gap:3px;">
+              <div style="width:24px; height:24px; background:#111; border-radius:3px;"></div>
+              <div style="width:24px; height:24px; background:#f5f5f4; border:1px solid #e7e5e4; border-radius:3px;"></div>
+              <div style="width:24px; height:24px; background:#78716c; border-radius:3px;"></div>
+              <div style="width:24px; height:24px; background:#d6d3d1; border-radius:3px;"></div>
+            </div>
+            <div style="font-size:5px; color:#94a3b8; letter-spacing:1px; text-transform:uppercase; margin-top:6px; margin-bottom:2px;">Typography</div>
+            <div style="display:flex; flex-direction:column; gap:2px;">
+              <div style="font-size:7px; font-weight:700; letter-spacing:1px;">ARCHISTUDIO</div>
+              <div style="font-size:6px; color:#78716c; font-style:italic;">Seres Modern</div>
+              <div style="font-size:5px; color:#a8a29e; font-family:var(--font-mono);">Aa Bb Cc 0123</div>
+            </div>
+          </div>
+          <div style="flex:0.7; background:#111; border-radius:4px; padding:10px; display:flex; flex-direction:column; justify-content:space-between; color:#fff;">
+            <div>
+              <div style="width:16px; height:16px; border:1px solid #52525b; transform:rotate(45deg); margin-bottom:6px;"></div>
+              <div style="font-size:6px; font-weight:700; letter-spacing:2px;">ARCHI</div>
+              <div style="font-size:4px; color:#78716c; letter-spacing:1px;">STUDIO</div>
+            </div>
+            <div>
+              <div style="font-size:5px; color:#a8a29e;">Seres Modern</div>
+              <div style="font-size:4px; color:#52525b; margin-top:2px;">seres@archistudio.co</div>
+              <div style="font-size:4px; color:#52525b;">+1 (555) 234-5678</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="work-info">
+        <h3>Archistudio — Architecture Brand Identity</h3>
+        <p>Full brand identity system for an architecture firm. Logo, color palette, typography, stationery, and signage.</p>
+        <div class="work-tags"><span class="work-tag">Branding</span><span class="work-tag">Print</span><span class="work-tag">Identity</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECT DETAIL MODAL -->
+<div id="project-modal" style="display:none; position:fixed; inset:0; z-index:200; background:rgba(0,0,0,0.5); backdrop-filter:blur(4px); align-items:center; justify-content:center; padding:24px;">
+  <div id="modal-inner" style="background:#fff; border-radius:12px; max-width:720px; width:100%; max-height:85vh; overflow-y:auto; position:relative;">
+    <button id="modal-close" style="position:absolute; top:16px; right:16px; width:32px; height:32px; border-radius:50%; border:1px solid var(--border); background:#fff; cursor:pointer; font-size:16px; display:flex; align-items:center; justify-content:center; z-index:1; color:var(--text-secondary);">✕</button>
+    <div id="modal-preview" style="min-height:280px;"></div>
+    <div style="padding:32px;">
+      <div id="modal-tags" style="display:flex; gap:6px; margin-bottom:16px; flex-wrap:wrap;"></div>
+      <h2 id="modal-title" style="font-size:22px; font-weight:700; margin-bottom:12px; letter-spacing:-0.5px;"></h2>
+      <p id="modal-desc" style="font-size:14px; color:var(--text-secondary); line-height:1.7; margin-bottom:24px;"></p>
+      <div id="modal-details"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== GAMES ===== -->
+<section id="games">
+  <div class="section-label">// 04</div>
+  <h2 class="section-title">Play a Game</h2>
+
+  <div class="games-tabs">
+    <button class="games-tab active" data-game="brick">Brick Breaker</button>
+    <button class="games-tab" data-game="memory">Memory Match</button>
+    <button class="games-tab" data-game="typing">Typing Speed</button>
+  </div>
+
+  <!-- BRICK BREAKER -->
+  <div class="game-panel active" id="game-brick">
+    <div class="game-wrapper">
+      <div class="game-header">
+        <h3>Brick Breaker</h3>
+        <div class="game-score">
+          Score: <span id="brick-score">0</span>
+          Lives: <span id="brick-lives">♥♥♥</span>
+        </div>
+      </div>
+      <div class="game-canvas-wrap">
+        <canvas id="brick-canvas" width="480" height="320"></canvas>
+      </div>
+      <p class="game-instructions">Move: ← → arrow keys or drag paddle</p>
+      <div class="game-controls">
+        <button class="game-btn primary" id="brick-start">Start</button>
+        <button class="game-btn" id="brick-reset">Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MEMORY MATCH -->
+  <div class="game-panel" id="game-memory">
+    <div class="game-wrapper">
+      <div class="game-header">
+        <h3>Memory Match</h3>
+        <div class="game-score">
+          Moves: <span id="memory-moves">0</span>
+          Pairs: <span id="memory-pairs">0</span>/8
+        </div>
+      </div>
+      <div class="game-canvas-wrap">
+        <div id="memory-grid" style="display:grid; grid-template-columns:repeat(4,1fr); gap:10px; max-width:360px; width:100%;"></div>
+      </div>
+      <p class="game-instructions">Flip cards to find matching pairs</p>
+      <div class="game-controls">
+        <button class="game-btn primary" id="memory-reset">New Game</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TYPING SPEED -->
+  <div class="game-panel" id="game-typing">
+    <div class="game-wrapper">
+      <div class="game-header">
+        <h3>Typing Speed Test</h3>
+        <div class="game-score">
+          WPM: <span id="typing-wpm">0</span>
+          Accuracy: <span id="typing-acc">100%</span>
+        </div>
+      </div>
+      <div style="padding:24px;">
+        <div id="typing-display" style="font-family:var(--font-mono); font-size:16px; line-height:2; margin-bottom:16px; padding:20px; background:var(--tag-bg); border-radius:6px; min-height:80px; user-select:none; word-break:break-word;"></div>
+        <input type="text" id="typing-input" placeholder="Start typing here..." style="width:100%; font-family:var(--font-mono); font-size:16px; padding:14px; border:1px solid var(--border); border-radius:6px; background:var(--bg-card); color:var(--text); outline:none; transition:border-color 0.2s;" />
+      </div>
+      <p class="game-instructions">Type the text above as fast and accurately as you can</p>
+      <div class="game-controls">
+        <button class="game-btn primary" id="typing-reset">New Text</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">// 05</div>
+  <h2 class="section-title">Get in Touch</h2>
+  <div class="contact-content">
+    <div class="contact-info">
+      <p>Got a project in mind? Need a designer who codes or a developer who designs? Let's talk.</p>
+      <div class="contact-links">
+        <a href="mailto:hello@yourname.dev" class="contact-link"><span class="link-label">Email</span> hello@yourname.dev</a>
+        <a href="https://github.com/yourname" class="contact-link" target="_blank"><span class="link-label">GitHub</span> github.com/yourname</a>
+        <a href="https://dribbble.com/yourname" class="contact-link" target="_blank"><span class="link-label">Dribbble</span> dribbble.com/yourname</a>
+        <a href="https://linkedin.com/in/yourname" class="contact-link" target="_blank"><span class="link-label">LinkedIn</span> linkedin.com/in/yourname</a>
+      </div>
+    </div>
+    <form class="contact-form" onsubmit="return false;">
+      <div class="form-group"><label>Name</label><input type="text" placeholder="Your name"></div>
+      <div class="form-group"><label>Email</label><input type="email" placeholder="you@example.com"></div>
+      <div class="form-group"><label>Message</label><textarea placeholder="Tell me about your project..."></textarea></div>
+      <button type="submit" class="form-submit">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <p class="footer-text">© 2026 Portfolio. All rights reserved.</p>
+</footer>
+
+<script>
+/* ========== NAV ========== */
+document.getElementById('hamburger').addEventListener('click', function() {
+  document.getElementById('navLinks').classList.toggle('open');
+});
+
+/* ========== GAME TABS ========== */
+document.querySelectorAll('.games-tab').forEach(function(tab) {
+  tab.addEventListener('click', function() {
+    document.querySelectorAll('.games-tab').forEach(function(t) { t.classList.remove('active'); });
+    document.querySelectorAll('.game-panel').forEach(function(p) { p.classList.remove('active'); });
+    tab.classList.add('active');
+    document.getElementById('game-' + tab.dataset.game).classList.add('active');
+  });
+});
+
+/* ========== SCROLL REVEAL ========== */
+var revealObserver = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) { if (e.isIntersecting) { e.target.classList.add('visible'); revealObserver.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(function(el) { revealObserver.observe(el); });
+
+var sections = document.querySelectorAll('section[id]');
+var navItems = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', function() {
+  var current = '';
+  sections.forEach(function(s) { if (window.scrollY >= s.offsetTop - 200) current = s.getAttribute('id'); });
+  navItems.forEach(function(a) { a.style.color = ''; if (a.getAttribute('href') === '#' + current) a.style.color = 'var(--text)'; });
+});
+
+/* ================================================================
+   GAME 1: BRICK BREAKER
+   ================================================================ */
+(function() {
+  var canvas = document.getElementById('brick-canvas');
+  var ctx = canvas.getContext('2d');
+  var scoreEl = document.getElementById('brick-score');
+  var livesEl = document.getElementById('brick-lives');
+  var score = 0, lives = 3, running = false, animId = null;
+
+  var paddleW = 80, paddleH = 10, paddleX, paddleY = canvas.height - 24;
+  var ballX, ballY, ballR = 5, dx = 3, dy = -3;
+  var brickRows = 5, brickCols = 8, brickW, brickH = 18, brickPad = 4, brickTop = 40, brickLeft;
+  var bricks = [];
+
+  function initBricks() {
+    brickW = Math.floor((canvas.width - 16) / brickCols) - brickPad;
+    brickLeft = (canvas.width - (brickW + brickPad) * brickCols + brickPad) / 2;
+    bricks = [];
+    var colors = ['#111827','#374151','#6b7280','#9ca3af','#d1d5db'];
+    for (var r = 0; r < brickRows; r++) {
+      bricks[r] = [];
+      for (var c = 0; c < brickCols; c++) {
+        bricks[r][c] = { x: 0, y: 0, alive: true, color: colors[r] };
+      }
+    }
+  }
+
+  function reset() {
+    score = 0; lives = 3;
+    scoreEl.textContent = '0';
+    livesEl.textContent = '♥♥♥';
+    paddleX = (canvas.width - paddleW) / 2;
+    ballX = canvas.width / 2;
+    ballY = paddleY - 12;
+    dx = 3; dy = -3;
+    initBricks();
+    draw();
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    // bricks
+    for (var r = 0; r < brickRows; r++) {
+      for (var c = 0; c < brickCols; c++) {
+        var b = bricks[r][c];
+        if (!b.alive) continue;
+        var bx = brickLeft + c * (brickW + brickPad);
+        var by = brickTop + r * (brickH + brickPad);
+        b.x = bx; b.y = by;
+        ctx.fillStyle = b.color;
+        ctx.beginPath();
+        ctx.roundRect(bx, by, brickW, brickH, 2);
+        ctx.fill();
+      }
+    }
+    // paddle
+    ctx.fillStyle = '#111827';
+    ctx.beginPath();
+    ctx.roundRect(paddleX, paddleY, paddleW, paddleH, 3);
+    ctx.fill();
+    // ball
+    ctx.fillStyle = '#111827';
+    ctx.beginPath();
+    ctx.arc(ballX, ballY, ballR, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function update() {
+    if (!running) return;
+    ballX += dx;
+    ballY += dy;
+
+    // wall
+    if (ballX - ballR <= 0 || ballX + ballR >= canvas.width) dx = -dx;
+    if (ballY - ballR <= 0) dy = -dy;
+
+    // paddle
+    if (ballY + ballR >= paddleY && ballX >= paddleX && ballX <= paddleX + paddleW) {
+      dy = -Math.abs(dy);
+      var hit = (ballX - (paddleX + paddleW / 2)) / (paddleW / 2);
+      dx = hit * 4.5;
+    }
+
+    // brick collision
+    for (var r = 0; r < brickRows; r++) {
+      for (var c = 0; c < brickCols; c++) {
+        var b = bricks[r][c];
+        if (!b.alive) continue;
+        if (ballX + ballR > b.x && ballX - ballR < b.x + brickW &&
+            ballY + ballR > b.y && ballY - ballR < b.y + brickH) {
+          b.alive = false;
+          dy = -dy;
+          score += 10;
+          scoreEl.textContent = score;
+        }
+      }
+    }
+
+    // out
+    if (ballY + ballR > canvas.height) {
+      lives--;
+      livesEl.textContent = '♥'.repeat(lives);
+      if (lives <= 0) { running = false; cancelAnimationFrame(animId); return; }
+      ballX = canvas.width / 2;
+      ballY = paddleY - 12;
+      dx = 3; dy = -3;
+    }
+
+    // win
+    var allDead = true;
+    for (var r = 0; r < brickRows; r++)
+      for (var c = 0; c < brickCols; c++)
+        if (bricks[r][c].alive) allDead = false;
+    if (allDead) { running = false; cancelAnimationFrame(animId); }
+
+    draw();
+    animId = requestAnimationFrame(update);
+  }
+
+  // controls
+  document.addEventListener('mousemove', function(e) {
+    if (!running) return;
+    var rect = canvas.getBoundingClientRect();
+    var mx = e.clientX - rect.left;
+    paddleX = mx - paddleW / 2;
+    if (paddleX < 0) paddleX = 0;
+    if (paddleX + paddleW > canvas.width) paddleX = canvas.width - paddleW;
+  });
+
+  document.addEventListener('touchmove', function(e) {
+    if (!running) return;
+    e.preventDefault();
+    var rect = canvas.getBoundingClientRect();
+    var mx = e.touches[0].clientX - rect.left;
+    paddleX = mx - paddleW / 2;
+    if (paddleX < 0) paddleX = 0;
+    if (paddleX + paddleW > canvas.width) paddleX = canvas.width - paddleW;
+  }, { passive: false });
+
+  document.addEventListener('keydown', function(e) {
+    if (!running) return;
+    if (e.key === 'ArrowLeft') { paddleX -= 30; if (paddleX < 0) paddleX = 0; }
+    if (e.key === 'ArrowRight') { paddleX += 30; if (paddleX + paddleW > canvas.width) paddleX = canvas.width - paddleW; }
+  });
+
+  document.getElementById('brick-start').addEventListener('click', function() {
+    if (running) return;
+    running = true;
+    update();
+  });
+
+  document.getElementById('brick-reset').addEventListener('click', function() {
+    running = false;
+    cancelAnimationFrame(animId);
+    reset();
+  });
+
+  reset();
+})();
+
+/* ================================================================
+   GAME 2: MEMORY MATCH
+   ================================================================ */
+(function() {
+  var grid = document.getElementById('memory-grid');
+  var movesEl = document.getElementById('memory-moves');
+  var pairsEl = document.getElementById('memory-pairs');
+  var icons = ['◆','●','▲','■','★','♦','◉','✦'];
+  var cards, flipped, matched, moves, locked;
+
+  function init() {
+    grid.innerHTML = '';
+    moves = 0; matched = 0; locked = false;
+    movesEl.textContent = '0';
+    pairsEl.textContent = '0';
+    var deck = icons.concat(icons).sort(function() { return Math.random() - 0.5; });
+    cards = [];
+    flipped = [];
+
+    deck.forEach(function(icon, i) {
+      var card = document.createElement('div');
+      card.style.cssText = 'aspect-ratio:1; display:flex; align-items:center; justify-content:center; font-size:24px; cursor:pointer; border-radius:6px; transition: all 0.25s; border:1px solid var(--border); user-select:none;';
+      card.style.background = 'var(--tag-bg)';
+      card.style.color = 'var(--text)';
+      card.textContent = '?';
+      card.dataset.icon = icon;
+      card.dataset.index = i;
+
+      card.addEventListener('click', function() { flipCard(card); });
+
+      grid.appendChild(card);
+      cards.push(card);
+    });
+  }
+
+  function flipCard(card) {
+    if (locked) return;
+    if (card.style.background === 'var(--bg-card)' || card.dataset.matched === 'true') return;
+    if (flipped.length >= 2) return;
+    if (flipped[0] === card) return;
+
+    card.style.background = 'var(--bg-card)';
+    card.textContent = card.dataset.icon;
+    flipped.push(card);
+
+    if (flipped.length === 2) {
+      moves++;
+      movesEl.textContent = moves;
+      if (flipped[0].dataset.icon === flipped[1].dataset.icon) {
+        flipped[0].dataset.matched = 'true';
+        flipped[1].dataset.matched = 'true';
+        flipped[0].style.borderColor = '#22c55e';
+        flipped[1].style.borderColor = '#22c55e';
+        matched++;
+        pairsEl.textContent = matched;
+        flipped = [];
+        if (matched === 8) {
+          setTimeout(function() { alert('You won in ' + moves + ' moves!'); }, 300);
+        }
+      } else {
+        locked = true;
+        setTimeout(function() {
+          flipped.forEach(function(c) {
+            c.style.background = 'var(--tag-bg)';
+            c.textContent = '?';
+          });
+          flipped = [];
+          locked = false;
+        }, 700);
+      }
+    }
+  }
+
+  document.getElementById('memory-reset').addEventListener('click', init);
+  init();
+})();
+
+/* ================================================================
+   GAME 3: TYPING SPEED TEST
+   ================================================================ */
+(function() {
+  var texts = [
+    "the quick brown fox jumps over the lazy dog near the riverbank",
+    "design is not just what it looks like design is how it works",
+    "code is poetry written in logic and shaped by creativity",
+    "every pixel tells a story every interaction has a purpose",
+    "clean code speaks louder than complex cleverness in silence",
+    "the best interface is the one you never have to think about",
+    "great design is as little design as possible less but better",
+    "technology is best when it brings people together in new ways",
+    "simplicity is the ultimate sophistication of modern design craft",
+    "first solve the problem then write the code to bring it alive"
+  ];
+  var display = document.getElementById('typing-display');
+  var input = document.getElementById('typing-input');
+  var wpmEl = document.getElementById('typing-wpm');
+  var accEl = document.getElementById('typing-acc');
+  var currentText, startTime, started;
+
+  function newText() {
+    currentText = texts[Math.floor(Math.random() * texts.length)];
+    input.value = '';
+    startTime = null;
+    started = false;
+    wpmEl.textContent = '0';
+    accEl.textContent = '100%';
+    renderText('');
+  }
+
+  function renderText(typed) {
+    var html = '';
+    for (var i = 0; i < currentText.length; i++) {
+      var ch = currentText[i];
+      if (i < typed.length) {
+        if (typed[i] === ch) {
+          html += '<span style="color:#22c55e">' + ch + '</span>';
+        } else {
+          html += '<span style="color:#ef4444; text-decoration:underline">' + ch + '</span>';
+        }
+      } else if (i === typed.length) {
+        html += '<span style="background:var(--accent);color:#fff;padding:1px 2px;border-radius:2px;">' + ch + '</span>';
+      } else {
+        html += '<span style="color:var(--text-muted)">' + ch + '</span>';
+      }
+    }
+    display.innerHTML = html;
+  }
+
+  input.addEventListener('input', function() {
+    if (!started) { startTime = Date.now(); started = true; }
+    var typed = input.value;
+    renderText(typed);
+
+    // accuracy
+    var correct = 0;
+    for (var i = 0; i < typed.length; i++) {
+      if (typed[i] === currentText[i]) correct++;
+    }
+    var acc = typed.length > 0 ? Math.round((correct / typed.length) * 100) : 100;
+    accEl.textContent = acc + '%';
+
+    // wpm
+    var elapsed = (Date.now() - startTime) / 60000;
+    if (elapsed > 0 && typed.length > 0) {
+      var wpm = Math.round((correct / 5) / elapsed);
+      wpmEl.textContent = wpm;
+    }
+
+    // done
+    if (typed.length >= currentText.length) {
+      input.disabled = true;
+      setTimeout(function() {
+        var finalAcc = acc;
+        var finalWpm = Math.round((correct / 5) / ((Date.now() - startTime) / 60000));
+        alert('Done! WPM: ' + finalWpm + ' | Accuracy: ' + finalAcc + '%');
+        input.disabled = false;
+        newText();
+      }, 100);
+    }
+  });
+
+  document.getElementById('typing-reset').addEventListener('click', newText);
+  newText();
+})();
+
+/* ========== PROJECT MODAL ========== */
+var projectData = {
+  '1': {
+    title: 'Luminaris — Fintech Landing Page',
+    tags: ['Landing Page','React','UI/UX','Tailwind CSS','Framer Motion'],
+    desc: 'Designed and developed the marketing site for Luminaris, a B2B payment infrastructure platform. The challenge was making complex financial products feel simple and trustworthy. Dark theme with blue accents, clean typography, and subtle micro-interactions throughout. Built with Next.js and deployed on Vercel.',
+    details: '<div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;"><div style="padding:16px; background:var(--tag-bg); border-radius:6px;"><div style="font-size:11px; font-weight:600; margin-bottom:8px;">Role</div><div style="font-size:13px; color:var(--text-secondary);">Lead Designer & Front-End Developer</div></div><div style="padding:16px; background:var(--tag-bg); border-radius:6px;"><div style="font-size:11px; font-weight:600; margin-bottom:8px;">Duration</div><div style="font-size:13px; color:var(--text-secondary);">6 weeks (Jan — Feb 2025)</div></div><div style="padding:16px; background:var(--tag-bg); border-radius:6px;"><div style="font-size:11px; font-weight:600; margin-bottom:8px;">Client</div><div style="font-size:13px; color:var(--text-secondary);">Luminaris Inc.</div></div><div style="padding:16px; background:var(--tag-bg); border-radius:6px;"><div style="font-size:11px; font-weight:600; margin-bottom:8px;">Impact</div><div style="font-size:13px; color:var(--text-secondary);">32% increase in sign-ups</div></div></div>'
+  },
+  '2': {
+    title: 'PulseFit — Fitness Mobile App',
+    tags: ['Mobile App','SwiftUI','HealthKit','UI/UX','Prototyping'],
+    desc: 'End-to-end design for a fitness tracking iOS app. Focused on data visualization — activity rings, weekly progress charts, and workout history. Used Apple HealthKit integration. Green color palette to reinforce the health theme. Designed in Figma, prototyped in SwiftUI.',
+    details: '<div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;"><div style="padding:16px; background:var(--tag-bg); border-radius:6px;"><div style="font-size:11px; font-weight:600; margin-bottom:8px;">Role</div><div style="font-size:13px; color:var(--text-secondary);">UI/UX Designer</div></div><div style="padding:16px; background:var(--tag-bg); border-radius:6px;"><div style="font-size:11px; font-weight:600; margin-bottom:8px;">Duration</div><div style="font-size:13px; color:var(--text-secondary);">8 weeks (Nov — Dec 2024)</div></div><div style="padding:16px; background:var(--tag-bg); border-radius:6px;"><div style="font-size:11px; font-weight:600; margin-bottom:8px;">Screens</div><div style="font-size:13px; color:var(--text-secondary);">42 screens, 12 components</div></div><div style="padding:16px; background:var(--tag-bg); border-radius:6px;"><div style="font-size:11px; font-weight:600; margin-bottom:8px;">Status</div><div style="font-size:13px; color:var(--text-secondary);">Shipped to App Store</div></div></div>'
+  },
+  '3': {
+    title: 'Nebula — SaaS Analytics Dashboard',
+    tags: ['Dashboard','React','D3.js','TypeScript','Recharts'],
+    desc: 'Analytics dashboard for a B2B SaaS product. The challenge was presenting dense data without overwhelming users. Used a dark sidebar for navigation, card-based layout for metrics, and real-time charts with D3.js. Custom design system with 60+ components in Figma.',
+    details: '<div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;"><div style="padding:16px; background:var(--tag-bg); border-radius:6px;"><div style="font-size:11px; font-weight:600; margin-bottom:8px;">Role</div><div style="font-size:13px; color:var(--text-secondary);">Full-Stack Designer + Dev</div></div><div style="padding:16px; background:var(--tag-bg); border-radius:6px;"><div style="font-size:11px; font-weight:600; margin-bottom:8px;">Duration</div><div style="font-size:13px; color:var(--text-secondary);">12 weeks (Sep — Nov 2024)</div></div><div style="padding:16px; background:var(--tag-bg); border-radius:6px;"><div style="font-size:11px; font-weight:600; margin-bottom:8px;">Components</div><div style="font-size:13px; color:var(--text-secondary);">60+ design system components</div></div><div style="padding:16px; background:var(--tag-bg); border-radius:6px;"><div style="font-size:11px; font-weight:600; margin-bottom:8px;">Impact</div><div style="font-size:13px; color:var(--text-secondary);">45% faster task completion</div></div></div>'
+  },
+  '4': {
+    title: 'Botanica — E-Commerce Redesign',
+    tags: ['E-Commerce','Shopify','Branding','Liquid','JavaScript'],
+    desc: 'Complete redesign of a Shopify-based plant shop. Started with brand research — clean, organic, trustworthy. Product-first layout, green palette, custom Shopify theme with Liquid templates. Resulted in a 40% increase in conversion rate within 3 months of launch.',
+    details: '<div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;"><div style="padding:16px; background:var(--tag-bg); border-radius:6px;"><div style="font-size:11px; font-weight:600; margin-bottom:8px;">Role</div><div style="font-size:13px; color:var(--text-secondary);">Brand & Web Designer</div></div><div style="padding:16px; background:var(--tag-bg); border-radius:6px;"><div style="font-size:11px; font-weight:600; margin-bottom:8px;">Duration</div><div style="font-size:13px; color:var(--text-secondary);">4 weeks (Aug 2024)</div></div><div style="padding:16px; background:var(--tag-bg); border-radius:6px;"><div style="font-size:11px; font-weight:600; margin-bottom:8px;">Platform</div><div style="font-size:13px; color:var(--text-secondary);">Shopify (Custom Theme)</div></div><div style="padding:16px; background:var(--tag-bg); border-radius:6px;"><div style="font-size:11px; font-weight:600; margin-bottom:8px;">Impact</div><div style="font-size:13px; color:var(--text-secondary);">+40% conversion rate</div></div></div>'
+  },
+  '5': {
+    title: 'Waveform — Music Streaming App',
+    tags: ['Mobile','Flutter','Audio DSP','UI/UX','Motion Design'],
+    desc: 'Concept and design for a music streaming app with real-time waveform visualization. Dark theme with purple/blue gradient accents. Features include custom audio visualizer, playlist management, and social sharing. Built as a Flutter prototype with real audio playback.',
+    details: '<div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;"><div style="padding:16px; background:var(--tag-bg); border-radius:6px;"><div style="font-size:11px; font-weight:600; margin-bottom:8px;">Role</div><div style="font-size:13px; color:var(--text-secondary);">Designer & Prototype Dev</div></div><div style="padding:16px; background:var(--tag-bg); border-radius:6px;"><div style="font-size:11px; font-weight:600; margin-bottom:8px;">Duration</div><div style="font-size:13px; color:var(--text-secondary);">6 weeks (Jul — Aug 2025)</div></div><div style="padding:16px; background:var(--tag-bg); border-radius:6px;"><div style="font-size:11px; font-weight:600; margin-bottom:8px;">Screens</div><div style="font-size:13px; color:var(--text-secondary);">28 screens, 8 states</div></div><div style="padding:16px; background:var(--tag-bg); border-radius:6px;"><div style="font-size:11px; font-weight:600; margin-bottom:8px;">Status</div><div style="font-size:13px; color:var(--text-secondary);">Dribbble Featured</div></div></div>'
+  },
+  '6': {
+    title: 'Archistudio — Architecture Brand Identity',
+    tags: ['Branding','Identity','Print','Signage','Typography'],
+    desc: 'Full brand identity for an architecture firm. Geometric logo mark, monochrome palette with warm stone accents, custom letter-spacing rules. Included business cards, letterhead, signage system, and brand guidelines document. Minimal, architectural, timeless.',
+    details: '<div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;"><div style="padding:16px; background:var(--tag-bg); border-radius:6px;"><div style="font-size:11px; font-weight:600; margin-bottom:8px;">Role</div><div style="font-size:13px; color:var(--text-secondary);">Brand Designer</div></div><div style="padding:16px; background:var(--tag-bg); border-radius:6px;"><div style="font-size:11px; font-weight:600; margin-bottom:8px;">Duration</div><div style="font-size:13px; color:var(--text-secondary);">3 weeks (Jun 2025)</div></div><div style="padding:16px; background:var(--tag-bg); border-radius:6px;"><div style="font-size:11px; font-weight:600; margin-bottom:8px;">Deliverables</div><div style="font-size:13px; color:var(--text-secondary);">Logo, guidelines, stationery</div></div><div style="padding:16px; background:var(--tag-bg); border-radius:6px;"><div style="font-size:11px; font-weight:600; margin-bottom:8px;">Status</div><div style="font-size:13px; color:var(--text-secondary);">Published on Behance</div></div></div>'
+  }
+};
+
+function openModal(id) {
+  var d = projectData[id];
+  if (!d) return;
+  document.getElementById('modal-title').textContent = d.title;
+  document.getElementById('modal-desc').textContent = d.desc;
+  document.getElementById('modal-details').innerHTML = d.details;
+  document.getElementById('modal-tags').innerHTML = d.tags.map(function(t) {
+    return '<span style="font-family:var(--font-mono); font-size:11px; padding:4px 10px; background:var(--tag-bg); color:var(--tag-text); border-radius:4px;">' + t + '</span>';
+  }).join('');
+  var card = document.querySelector('[data-project="' + id + '"]');
+  var thumb = card.querySelector('.work-thumb');
+  document.getElementById('modal-preview').innerHTML = thumb.innerHTML;
+  document.getElementById('modal-preview').style.background = thumb.style.background || '#f8fafc';
+  var modal = document.getElementById('project-modal');
+  modal.style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+  requestAnimationFrame(function() { modal.classList.add('show'); });
+}
+
+function closeModal() {
+  var modal = document.getElementById('project-modal');
+  modal.classList.remove('show');
+  setTimeout(function() {
+    modal.style.display = 'none';
+    document.body.style.overflow = '';
+  }, 300);
+}
+
+document.querySelectorAll('[data-project]').forEach(function(card) {
+  card.style.cursor = 'pointer';
+  card.addEventListener('click', function() { openModal(card.dataset.project); });
+});
+
+document.getElementById('modal-close').addEventListener('click', closeModal);
+document.getElementById('project-modal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeModal(); });
+
+/* ========== SMOOTH SCROLL + PARALLAX ========== */
+window.addEventListener('scroll', function() {
+  var scrollY = window.scrollY;
+  // Hero parallax
+  var hero = document.querySelector('.hero');
+  if (hero && scrollY < window.innerHeight) {
+    hero.style.transform = 'translateY(' + (scrollY * 0.3) + 'px)';
+    hero.style.opacity = 1 - (scrollY / window.innerHeight) * 0.6;
+  }
+});
+
+// Ripple position on button click
+document.querySelectorAll('.btn, .form-submit, .game-btn').forEach(function(btn) {
+  btn.addEventListener('mousedown', function(e) {
+    var rect = btn.getBoundingClientRect();
+    btn.style.setProperty('--ripple-x', ((e.clientX - rect.left) / rect.width * 100) + '%');
+    btn.style.setProperty('--ripple-y', ((e.clientY - rect.top) / rect.height * 100) + '%');
+  });
+});
+
+
+</script>
+</body>
+</html>
